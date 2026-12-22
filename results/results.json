@@ -1,0 +1,493 @@
+{
+ "inputs": {
+  "pop_mass_g": {
+   "value": 17.51,
+   "sd": 0.54,
+   "unit": "g",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "label_mass_g": {
+   "value": 17.0,
+   "sd": null,
+   "unit": "g",
+   "label": "data",
+   "source": "Manufacturer label via retailer listing"
+  },
+  "shell_density_g_cm3": {
+   "value": 1.54,
+   "sd": 0.06,
+   "unit": "g/cm3",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "surface_area_mm2": {
+   "value": 2803.0,
+   "sd": 78.0,
+   "unit": "mm2",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "outer_radius_mm": {
+   "value": 13.8,
+   "sd": 0.5,
+   "unit": "mm",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "centre_radius_mm": {
+   "value": 5.9,
+   "sd": 1.3,
+   "unit": "mm",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "t_global_min_mm": {
+   "value": 2.8,
+   "sd": 0.8,
+   "unit": "mm",
+   "label": "data",
+   "source": "Rowe et al. 2014 longitudinal sections"
+  },
+  "t_eq_min_mm": {
+   "value": 4.3,
+   "sd": 0.7,
+   "unit": "mm",
+   "label": "data",
+   "source": "Rowe et al. 2014 equatorial sections"
+  },
+  "t_mean_mm": {
+   "value": 7.2,
+   "sd": 1.2,
+   "unit": "mm",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "dm_one_mg": {
+   "value": 17.0,
+   "sd": 10.0,
+   "unit": "mg/lick",
+   "label": "data",
+   "source": "Rowe et al. 2014 one-sided style"
+  },
+  "dm_full_mg": {
+   "value": 62.0,
+   "sd": 17.0,
+   "unit": "mg/lick",
+   "label": "data",
+   "source": "Rowe et al. 2014 full-surface style"
+  },
+  "v_um_per_lick": {
+   "value": 23.0,
+   "sd": 5.0,
+   "unit": "um/lick",
+   "label": "data",
+   "source": "Rowe et al. 2014 both styles sd pooled from 3 and 6"
+  },
+  "diss_quiescent_mg_s": {
+   "value": 7.7,
+   "sd": 1.4,
+   "unit": "mg/s",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "diss_mouth_still_mg_s": {
+   "value": 6.7,
+   "sd": 1.5,
+   "unit": "mg/s",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "diss_agitated_mg_s": {
+   "value": 9.0,
+   "sd": 1.6,
+   "unit": "mg/s",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "diss_licking_mg_s": {
+   "value": 18.0,
+   "sd": 2.5,
+   "unit": "mg/s",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "participants_florida": {
+   "value": 58.0,
+   "sd": null,
+   "unit": "people",
+   "label": "data",
+   "source": "Rowe et al. 2014"
+  },
+  "rowe_sim_licks": {
+   "value": 130.0,
+   "sd": 29.0,
+   "unit": "licks",
+   "label": "data",
+   "source": "Rowe et al. 2014 Monte Carlo at global minimum"
+  },
+  "huang_licks_per_cm": {
+   "value": 1000.0,
+   "sd": null,
+   "unit": "licks/cm",
+   "label": "data",
+   "source": "Huang Moore and Ristroph 2015 scaling"
+  },
+  "w_thin_spot": {
+   "value": 0.5,
+   "sd": null,
+   "unit": "dimensionless",
+   "label": "assumed",
+   "source": "Breakthrough weight ignorance prior varied 0 to 1"
+  },
+  "c_film_g_ml": {
+   "value": 0.5,
+   "sd": null,
+   "unit": "g/mL",
+   "label": "assumed",
+   "source": "Effective sugar concentration in removed film illustration only"
+  },
+  "centre_density_g_cm3": {
+   "value": 1.3,
+   "sd": null,
+   "unit": "g/cm3",
+   "label": "assumed",
+   "source": "Centre density for shell mass cross check only"
+  },
+  "pass_tolerance": {
+   "value": 0.25,
+   "sd": null,
+   "unit": "fraction",
+   "label": "assumed",
+   "source": "Reality check tolerance fixed before comparison"
+  },
+  "owl_licks": {
+   "value": 3.0,
+   "sd": null,
+   "unit": "licks",
+   "label": "assumed",
+   "source": "Advertising claim treated as a baseline to test"
+  }
+ },
+ "counts": {
+  "Swarthmore": {
+   "method": "human",
+   "participants": null,
+   "mean_licks": 144.0,
+   "sd_licks": 45.0,
+   "mean_minutes": null,
+   "source": "Rowe et al. 2014 citing Zyla 1996 and manufacturer summary"
+  },
+  "Bellarmine": {
+   "method": "human",
+   "participants": 130,
+   "mean_licks": 175.0,
+   "sd_licks": null,
+   "mean_minutes": 14.1,
+   "source": "Secondary reports of the Bellarmine study"
+  },
+  "Bellarmine orange": {
+   "method": "human",
+   "participants": null,
+   "mean_licks": 148.0,
+   "sd_licks": null,
+   "mean_minutes": 12.3,
+   "source": "Secondary reports of the Bellarmine study"
+  },
+  "Bellarmine grape": {
+   "method": "human",
+   "participants": null,
+   "mean_licks": 198.0,
+   "sd_licks": null,
+   "mean_minutes": 15.5,
+   "source": "Secondary reports of the Bellarmine study"
+  },
+  "Purdue volunteers": {
+   "method": "human",
+   "participants": 20,
+   "mean_licks": 252.0,
+   "sd_licks": null,
+   "mean_minutes": null,
+   "source": "Manufacturer scientific studies summary"
+  },
+  "Purdue machine": {
+   "method": "machine",
+   "participants": null,
+   "mean_licks": 364.0,
+   "sd_licks": null,
+   "mean_minutes": null,
+   "source": "Manufacturer scientific studies summary"
+  },
+  "Michigan machine": {
+   "method": "machine",
+   "participants": null,
+   "mean_licks": 411.0,
+   "sd_licks": null,
+   "mean_minutes": null,
+   "source": "Manufacturer scientific studies summary"
+  }
+ },
+ "area_one_mm2": 479.95482778091474,
+ "area_full_mm2": 1750.4234895539244,
+ "frac_one": 0.17122897887296282,
+ "frac_full": 0.6244821582425703,
+ "dm_ratio": 3.6470588235294117,
+ "film_vol_one_ul": 34.0,
+ "film_vol_full_ul": 124.0,
+ "film_thick_um": 70.84,
+ "t_eff_mm": 3.55,
+ "n_headline": 154.34782608695653,
+ "n_headline_2sf": 150.0,
+ "n_global_min": 121.73913043478261,
+ "n_eq_min": 186.95652173913044,
+ "n_mean_thick": 313.04347826086956,
+ "mass_removed_one_g": 2.623913043478261,
+ "mass_removed_full_g": 9.569565217391304,
+ "shell_mass_g": 15.62815516971102,
+ "centre_mass_g": 1.118376406509472,
+ "spherical_total_g": 16.74653157622049,
+ "spherical_err": -0.04360185172926959,
+ "n_mass_one": 919.3032452771189,
+ "n_mass_full": 252.0670188663068,
+ "reality_err": -0.11801242236024839,
+ "reality_pass": true,
+ "err_vs_swarthmore": 0.07185990338164257,
+ "err_vs_purdue_humans": -0.3875086266390614,
+ "err_vs_purdue_machine": -0.5759675107501194,
+ "err_vs_michigan_machine": -0.6244578440706654,
+ "err_vs_rowe_sim": 0.18729096989966562,
+ "bellarmine_pace": 12.411347517730496,
+ "headline_minutes": 12.436024844720498,
+ "mc_n": 200000,
+ "mc_mean": 163.1166813835171,
+ "mc_sd": 56.171051433272666,
+ "mc_p10": 103.56739169346253,
+ "mc_median": 154.64311094510003,
+ "mc_p90": 231.33777424098966,
+ "mc_hist_counts": [
+  0,
+  0,
+  4,
+  28,
+  57,
+  117,
+  209,
+  359,
+  661,
+  1035,
+  1676,
+  2515,
+  3557,
+  4871,
+  6334,
+  8051,
+  9439,
+  10801,
+  11843,
+  12515,
+  12582,
+  12219,
+  11887,
+  10838,
+  10083,
+  9045,
+  8220,
+  7129,
+  6297,
+  5395,
+  4662,
+  3947,
+  3451,
+  2877,
+  2539,
+  2162,
+  1765,
+  1526,
+  1304,
+  1107,
+  935,
+  824,
+  667,
+  594,
+  472,
+  458,
+  347,
+  308,
+  272,
+  265,
+  185,
+  170,
+  163,
+  138,
+  104,
+  113,
+  87,
+  69,
+  72,
+  56
+ ],
+ "mc_hist_edges": [
+  0.0,
+  7.0,
+  14.0,
+  21.0,
+  28.0,
+  35.0,
+  42.0,
+  49.0,
+  56.0,
+  63.0,
+  70.0,
+  77.0,
+  84.0,
+  91.0,
+  98.0,
+  105.0,
+  112.0,
+  119.0,
+  126.0,
+  133.0,
+  140.0,
+  147.0,
+  154.0,
+  161.0,
+  168.0,
+  175.0,
+  182.0,
+  189.0,
+  196.0,
+  203.0,
+  210.0,
+  217.0,
+  224.0,
+  231.0,
+  238.0,
+  245.0,
+  252.0,
+  259.0,
+  266.0,
+  273.0,
+  280.0,
+  287.0,
+  294.0,
+  301.0,
+  308.0,
+  315.0,
+  322.0,
+  329.0,
+  336.0,
+  343.0,
+  350.0,
+  357.0,
+  364.0,
+  371.0,
+  378.0,
+  385.0,
+  392.0,
+  399.0,
+  406.0,
+  413.0,
+  420.0
+ ],
+ "variance_shares": {
+  "t_global_min_mm": 0.13583023540677924,
+  "t_eq_min_mm": 0.08717269288940817,
+  "v_um_per_lick": 0.5814359654136134,
+  "w_thin_spot": 0.19556110629019913
+ },
+ "variance_shares_raw": {
+  "t_global_min_mm": 0.15449010607836833,
+  "t_eq_min_mm": 0.09914816484923461,
+  "v_um_per_lick": 0.661311553392511,
+  "w_thin_spot": 0.2224265898170419
+ },
+ "sensitivity": {
+  "t_global_plus": 171.7391304347826,
+  "t_global_minus": 136.95652173913044,
+  "t_eq_plus": 169.56521739130434,
+  "t_eq_minus": 139.1304347826087,
+  "v_plus": 126.78571428571428,
+  "v_minus": 197.22222222222223,
+  "w_one": 121.73913043478261,
+  "w_zero": 186.95652173913044,
+  "c_film_double": 154.34782608695653,
+  "centre_density_plus": 154.34782608695653
+ },
+ "sens_thickness_lo": 136.95652173913044,
+ "sens_thickness_hi": 171.7391304347826,
+ "owl_v_um": 1183.3333333333333,
+ "owl_factor": 51.44927536231884,
+ "owl_dm_mg": 874.6376811594204,
+ "purdue_machine_v_um": 9.752747252747254,
+ "purdue_machine_slower": 2.358309859154929,
+ "michigan_machine_v_um": 8.637469586374696,
+ "michigan_machine_slower": 2.662816901408451,
+ "n_huang": 355.0,
+ "huang_v_um": 10.0,
+ "huang_ratio": 2.3,
+ "n_shrink_global": 98.70901558252592,
+ "n_shrink_eq": 134.75254863641484,
+ "n_shrink_headline": 118.04709878572582,
+ "shrink_err_vs_bellarmine": -0.32544514979585243,
+ "dissolve_shell_min": 38.87600788485328,
+ "stress_factor": 2.0,
+ "stress_factor_quiescent": 2.3376623376623376,
+ "flavour_ratio": 1.337837837837838,
+ "flavour_v_orange_um": 23.986486486486484,
+ "flavour_v_grape_um": 17.929292929292927,
+ "lit_range_lo": 70.0,
+ "lit_range_hi": 3500.0,
+ "lit_range_ratio": 50.0,
+ "baselines": [
+  {
+   "name": "Advertising owl",
+   "licks": 3.0,
+   "kind": "claim"
+  },
+  {
+   "name": "Rowe et al. simulation",
+   "licks": 130.0,
+   "kind": "simulation"
+  },
+  {
+   "name": "Swarthmore humans",
+   "licks": 144.0,
+   "kind": "human"
+  },
+  {
+   "name": "This model",
+   "licks": 154.34782608695653,
+   "kind": "model"
+  },
+  {
+   "name": "Bellarmine humans",
+   "licks": 175.0,
+   "kind": "human"
+  },
+  {
+   "name": "Purdue volunteers",
+   "licks": 252.0,
+   "kind": "human"
+  },
+  {
+   "name": "Purdue machine",
+   "licks": 364.0,
+   "kind": "machine"
+  },
+  {
+   "name": "Michigan machine",
+   "licks": 411.0,
+   "kind": "machine"
+  },
+  {
+   "name": "Flow dissolution scaling",
+   "licks": 355.0,
+   "kind": "theory"
+  },
+  {
+   "name": "Mass-only model, one-sided",
+   "licks": 919.3032452771189,
+   "kind": "rejected"
+  }
+ ]
+}
