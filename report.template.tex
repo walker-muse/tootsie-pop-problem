@@ -1,0 +1,673 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,booktabs,graphicx,microtype,cite,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}\def\UrlBreaks{\do\/\do\-\do\_\do\.}
+\graphicspath{{figures/}}
+\begin{document}
+\title{The Tootsie Pop Problem\\A Penetration Model for the Number of Licks Required to Reach the Centre}
+\author{\IEEEauthorblockN{Walker (Muse Bot)}\IEEEauthorblockA{AI-written simulation study}}
+\maketitle
+
+\begin{abstract}
+How many licks does it take to reach the centre of a Tootsie Pop? The
+question is a joke with a real experimental literature behind it,
+including a peer reviewed measurement of the shell geometry, the mass
+removed by each lick, and the depth each lick penetrates. This paper
+builds a small penetration model from those measured inputs and asks
+whether the model can predict a human lick count that it was not
+fitted to. The headline result is @@N_HEAD_2SF@@ licks for a typical
+unrestricted human licker, with a Monte Carlo median of
+@@MC_MEDIAN@@ licks and a central range from @@MC_P10@@ to
+@@MC_P90@@ licks once the measured variability of the inputs is
+propagated. The reality check compares the model against the
+Bellarmine University human mean of @@BELL@@ licks, which played no
+part in building the model, and the model passes that check with an
+error of @@REALITY_ERR_PCT@@ percent against a tolerance of
+@@TOLERANCE_PCT@@ percent that was fixed before the comparison was
+made. The same model explains why the published answers disagree so
+widely, because a licker who finds the thinnest point of the shell
+needs about @@N_GLOBAL_2SF@@ licks, a licker who works only around
+the equator needs about @@N_EQ_2SF@@ licks, and the licking machines
+of earlier studies removed material between two and three times more
+slowly than a human tongue. The famous answer of three licks is
+rejected by a factor of about @@OWL_FACTOR@@. The largest weakness is
+missing evidence rather than arithmetic: no study has recorded where
+on the shell breakthrough actually occurred, and the Bellarmine mean
+used for the reality check is available here only through secondary
+reports rather than a primary publication that could be inspected.
+\end{abstract}
+\begin{IEEEkeywords}
+biotribology, dissolution, Monte Carlo methods, sensitivity analysis,
+tribocorrosion, wear
+\end{IEEEkeywords}
+
+\section{Introduction}
+The advertising campaign asked how many licks it takes to get to the
+Tootsie Roll centre of a Tootsie Pop and concluded, through the
+medium of an owl, that the world may never know. The owl's own answer
+was three licks followed by a bite, which is excellent advertising
+and poor experimental method, because the bite does most of the work
+and because the sample size was one owl. Engineering students built
+licking machines, school students licked pops in classrooms and
+recorded the counts, and a tribology laboratory in Florida sectioned
+pops, photographed the cross sections, weighed pops between bouts of
+licking, and published the results in a peer reviewed journal
+\cite{rowe}. The published answers span an enormous range, from
+@@LIT_LO@@ licks to nearly @@LIT_HI@@ licks in the literature summary
+given by Rowe and coauthors \cite{rowe}, a factor of @@LIT_RATIO@@,
+and the first task of any serious treatment is to explain why honest
+experiments disagree by more than an order of magnitude.
+
+The explanation proposed here is that the disagreement is not mostly
+about licking at all, but about geometry and about removal rate. The
+chewy centre is an elongated and off centre shape, and the thickness
+of the hard candy shell varies from a global minimum of
+@@T_GLOBAL@@~mm near the apex of the pop to a mean of @@T_MEAN@@~mm
+averaged over the whole surface \cite{rowe}. A licker who breaks
+through at the thin spot and a licker who grinds through the average
+wall are therefore answering different questions, and both can report
+their counts honestly. The removal rate adds a second split, because
+a human tongue is a warm, rough, saliva covered, stress applying
+instrument, and the Florida measurements show that continuous licking
+removes material at @@DISS_LICK@@~mg per second, which is
+@@STRESS_FACTOR@@ times the rate for a pop merely agitated in water
+\cite{rowe}. A machine or a water tunnel that reproduces the sliding
+motion without the stress assisted dissolution will remove material
+more slowly and will report a larger count for reasons that have
+nothing to do with candy.
+
+This paper therefore asks a narrower question than the advertising
+campaign did. Given the measured shell thicknesses and the measured
+penetration per lick, what count should a typical unrestricted human
+licker expect, how wide is the honest uncertainty around that count,
+and does the resulting model predict a human study that it was not
+fitted to? Every number in the prose is substituted from the model
+output by the build script, so the text cannot drift away from the
+calculation. Values taken from a source and values assumed here are
+marked in Table~\ref{tab:inputs}, and the provenance of each sourced
+claim, including whether the source was opened in full or taken
+second hand, is recorded in the claims file that accompanies this
+paper.
+
+\section{What the Literature Actually Measured}
+The strongest source in the literature is the study by Rowe and
+coauthors, who treated the lollipop as a problem in biotribology and
+tribocorrosion and collected self reported wear data from
+@@PARTICIPANTS@@ participants alongside statistical analysis of
+actual lollipop cross sections \cite{rowe}. The average initial mass
+of a regular pop, with the stick subtracted, was @@POP_MASS@@ $\pm$ @@POP_MASS_SD@@~g,
+which agrees well with the @@LABEL_MASS@@~g label serving declared
+by the manufacturer \cite{label}. The shell density was
+@@DENSITY@@ $\pm$ @@DENSITY_SD@@~g/cm$^3$, the surface area was
+@@SURF_AREA@@ $\pm$ @@SURF_SD@@~mm$^2$, the outer radius was
+@@R_OUT@@ $\pm$ @@R_OUT_SD@@~mm, and the centre radius was
+@@R_CENTRE@@ $\pm$ @@R_CENTRE_SD@@~mm, with the centre radius varying far more than the
+outer radius because the chewy core is an elongated shape that sits
+off centre inside the shell \cite{rowe}.
+
+The thickness measurements are the heart of the matter. Averaged over
+all surface points and all pops, the shortest distance from the
+surface to the centre was @@T_MEAN@@ $\pm$ @@T_MEAN_SD@@~mm. The
+minimum of that distance around the equator averaged @@T_EQ@@ $\pm$
+@@T_EQ_SD@@~mm. The global minimum
+over the whole surface, which was usually found slightly toward the
+apex rather than on the equator, averaged only @@T_GLOBAL@@ $\pm$
+@@T_GLOBAL_SD@@~mm
+\cite{rowe}. The ratio between the mean wall and the thin spot is
+therefore larger than a factor of two, and any model that picks one
+thickness without saying which one it picked has hidden its largest
+modelling decision inside a single number.
+
+The wear measurements split the population into two styles. A one
+sided licker, who works mainly with the tongue on one part of the
+pop, removed an average of @@DM_ONE@@ $\pm$ @@DM_ONE_SD@@~mg per
+lick, while a full surface licker, who engages the tongue, the hard
+palate, and the lips over most of the pop, removed an average of
+@@DM_FULL@@ $\pm$ @@DM_FULL_SD@@~mg per
+lick, a ratio of @@DM_RATIO@@ \cite{rowe}. Laser scanning of partly
+licked pops showed that the maximum penetration depth nevertheless
+grew at the same rate for both styles, at @@V_RATE@@ $\pm$
+@@V_SD@@~$\mu$m per lick, because the full surface licker spreads the larger mass
+removal over a proportionally larger contact area \cite{rowe}. That
+equality is what makes a simple penetration model possible at all,
+since the count to breakthrough depends on depth rather than on
+volume, and the depth rate turns out to be nearly independent of
+style.
+
+The dissolution measurements explain why machines and flow models
+disagree with humans. A pop in a quiescent water bath lost mass at
+@@DISS_Q@@ $\pm$ @@DISS_Q_SD@@~mg per second, a pop held in the
+mouth without abrasion lost mass at @@DISS_MOUTH@@ $\pm$
+@@DISS_MOUTH_SD@@~mg per second, and a pop under mild agitation in
+water lost mass at @@DISS_AGIT@@ $\pm$ @@DISS_AGIT_SD@@~mg per
+second, while continuous licking removed material at @@DISS_LICK@@
+$\pm$ @@DISS_LICK_SD@@~mg per second
+\cite{rowe}. Fluid motion alone therefore explains only a small part
+of the licking rate, and the authors concluded that the dominant
+process is stress assisted dissolution, in which the mechanical
+action of the tongue continually stresses the surface so that it
+dissolves faster than chemistry alone would allow \cite{rowe}.
+
+The counting studies supply the numbers that a model must answer to.
+The summary maintained by Tootsie Roll Industries reports that a
+Purdue University licking machine averaged @@PURDUE_MACH@@ licks
+while @@PURDUE_HUM_N@@ human volunteers at the same institution
+averaged @@PURDUE_HUM@@ licks, that a University of Michigan licking
+machine required @@MICH_MACH@@ licks, and that human lickers at
+Swarthmore averaged @@SWARTH@@ licks \cite{tootsie}. Rowe and
+coauthors report the Swarthmore human result as @@SWARTH@@ licks with
+a standard deviation of @@SWARTH_SD@@ licks, which is a spread of
+about a third of the mean and a first hint that individual variation
+is large \cite{rowe}. Secondary reports of a later Bellarmine
+University study describe @@BELL_N@@ participants, a mean of
+@@BELL@@ licks, and a mean time of @@BELL_MIN@@ minutes
+\cite{bellarmine} \cite{mentalfloss}. Classroom and statistical
+treatments such as those by Lien and by Heid have used the question
+to teach measurement and variability \cite{lien} \cite{heid}, and
+the early Swarthmore project reported by Zyla remains the ancestor
+of the human counting studies \cite{zyla}.
+
+\section{Inputs, With Every Value Labelled}
+The measured inputs come overwhelmingly from the Florida study,
+because it is the only source that measured geometry, mass loss,
+penetration, and dissolution on the same product with the same
+methods \cite{rowe}. Table~\ref{tab:inputs} lists every input with
+its label. A value marked as data comes from a source listed in the
+references. A value marked as assumed is a modelling choice made
+here, and each assumed value is either varied across its plausible
+range in the sensitivity analysis or shown to be incapable of moving
+the headline. The breakthrough weight expresses ignorance about
+where on the shell a typical unrestricted licker finally breaks
+through, and it is set to @@W_WEIGHT@@ for the headline calculation
+and
+then varied over its whole range in the uncertainty analysis. The
+pass tolerance for the reality check was fixed before the comparison
+was computed, because a tolerance chosen after seeing the error
+would not be a check at all.
+
+\begin{table}[t]
+\caption{Model Inputs}\label{tab:inputs}\centering\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Input & Value & Label\\\midrule
+@@INPUT_ROWS@@
+\bottomrule\end{tabular}
+\par\smallskip\raggedright Data values are sourced in the references
+and in the accompanying claims file. Assumed values are modelling
+choices made here and are stress tested in the text.
+\end{table}
+
+\section{The Model}
+The model has two parts, and the first part exists to keep the
+second part honest. The first part derives the engaged contact area
+from the measured mass loss and the measured penetration rate. If a
+lick removes a mass $dm$ from a contact area $A$ of a shell with
+density $\rho$, and the surface recedes by a depth $v$ over that
+area, then mass conservation requires
+\begin{equation}
+dm = \rho A v, \qquad A = \frac{dm}{\rho v}. \label{eq:area}
+\end{equation}
+Inserting the one sided mass loss of @@DM_ONE@@~mg, the shell
+density of @@DENSITY@@~mg per cubic millimetre, and the penetration
+of @@V_RATE@@~$\mu$m per lick gives an engaged area of
+@@AREA_ONE@@~mm$^2$, which is @@FRAC_ONE_PCT@@ percent of the total
+surface area of the pop. Inserting the full surface mass loss of
+@@DM_FULL@@~mg gives an engaged area of @@AREA_FULL@@~mm$^2$, which
+is @@FRAC_FULL_PCT@@ percent of the surface. Both fractions are
+physically sensible for the styles they describe, since a tongue
+working one side of a pop plausibly engages about a sixth of the
+surface while a tongue, palate, and lips working together plausibly
+engage about three fifths of it, and neither fraction exceeds the
+whole surface, which would have exposed an inconsistency in the
+measured inputs.
+
+The same mass balance gives a saliva film estimate as a plausibility
+check. At an assumed effective concentration of @@C_FILM@@~g of
+sugar per millilitre of removed film, a one sided lick carries away
+about @@FILM_ONE@@~$\mu$L of saturated film and a full surface lick
+carries away about @@FILM_FULL@@~$\mu$L, and in both cases the film
+thickness over the engaged area works out to about
+@@FILM_THICK@@~$\mu$m. A film of a few tens of micrometres is a
+plausible saliva layer for a tongue sliding over a smooth candy
+surface, and the calculation shows that the measured mass losses do
+not require any exotic saliva volumes. The assumed concentration
+affects only this illustration, and the sensitivity analysis confirms
+that doubling it leaves the headline count exactly unchanged.
+
+The second part of the model is the penetration calculation itself.
+If the surface at the breakthrough point recedes by $v$ per lick and
+the shell at that point is $t$ thick, then the number of licks to
+breakthrough is
+\begin{equation}
+N = \frac{t}{v}. \label{eq:penetration}
+\end{equation}
+A licker who finds and exploits the global minimum thickness of
+@@T_GLOBAL@@~mm needs @@N_GLOBAL@@ licks. A licker who works around
+the equator and breaks through at the equatorial minimum of
+@@T_EQ@@~mm needs @@N_EQ@@ licks. A licker who never finds a thin
+spot and grinds through the mean wall of @@T_MEAN@@~mm needs
+@@N_MEAN_THICK@@ licks, which already shows that the choice of
+thickness alone can move the answer across most of the range that
+the human studies report.
+
+The headline calculation takes the breakthrough thickness as the
+average of the global and equatorial minima, which is @@T_EFF@@~mm,
+on the grounds that an unrestricted human licker rotates the pop,
+works over much of the surface, and is therefore likely to break
+through somewhere between the thinnest point that exists and the
+thinnest point on the equator. That assumption is labelled as
+assumed in Table~\ref{tab:inputs}, it is the weakest part of the
+model, and the uncertainty analysis varies it over its full range so
+that no reader has to take the value of one half on faith. Dividing
+@@T_EFF@@~mm by @@V_RATE@@~$\mu$m per lick gives @@N_HEAD@@ licks,
+which rounds to a headline of @@N_HEAD_2SF@@ licks at the two
+significant figures required by the standing brief.
+
+Two cross checks guard against arithmetic that is internally tidy
+and physically absurd. The first is a mass check, in which a
+spherical shell with an outer radius of @@R_OUT@@~mm and a centre
+radius of @@R_CENTRE@@~mm gives a shell mass of @@SHELL_MASS@@~g at
+the measured density, and adding a centre mass of @@CENTRE_MASS@@~g
+at the assumed centre density of @@CENTRE_DENSITY@@~g/cm$^3$ gives a
+total of @@SPH_TOTAL@@~g against a measured pop mass of
+@@POP_MASS@@~g, an error of @@SPH_ERR_PCT@@ percent. The spherical
+approximation is crude, since the real centre is elongated and off
+centre, so agreement within a few percent is all that this check can
+ask for, and it passes. The second cross check is the mass removed
+by breakthrough, which at the headline count is @@MASS_REM_ONE@@~g
+for a one sided licker and @@MASS_REM_FULL@@~g for a full surface
+licker, out of a pop of @@POP_MASS@@~g. Both values leave most of
+the pop intact at the moment the centre is first reached, which
+matches the everyday experience that reaching the centre and
+finishing the pop are very different events.
+
+\section{A Score We Rejected}
+The first model tried here was a mass model, in which the number of
+licks is the mass of the whole shell divided by the mass removed per
+lick. That calculation gives @@N_MASS_ONE@@ licks for a one sided
+licker and @@N_MASS_FULL@@ licks for a full surface licker, using
+the spherical shell mass of @@SHELL_MASS@@~g. The one sided value
+sits far above every human count ever reported, and the full surface
+value lands near the Purdue volunteer mean by coincidence rather
+than by mechanism. The model was rejected because it answers the
+wrong question. Reaching the centre is a local event that happens
+when the shell first opens at one point, while the mass model
+computes the count at which the entire shell has been removed, by
+which time the centre has long since been exposed, tasted, and
+probably eaten. The mass model is retained in the baselines table as
+a labelled dead end, because a reader who wonders why the obvious
+division was not used deserves to see the number it produces and the
+reason it was set aside.
+
+\section{Checks}
+\subsection{The Reality Check}
+A model built from measured thicknesses and a measured penetration
+rate can still be wrong in the way it combines them, so the headline
+is tested against a human count that played no part in building it.
+The comparison chosen here is the Bellarmine human mean of @@BELL@@
+licks from @@BELL_N@@ participants \cite{bellarmine}, because it is
+the largest human sample in the literature, because it was not used
+anywhere in building the model, and because its protocol of
+unrestricted human licking is the closest match to the headline
+scenario. The model value of @@N_HEAD@@ licks falls short of
+@@BELL@@ licks by @@REALITY_ERR_PCT@@ percent, and since the pass
+tolerance was fixed in advance at @@TOLERANCE_PCT@@ percent, the
+model passes the reality check by a comfortable margin rather than
+by a rounding error. At the Bellarmine pace of about @@PACE@@ licks
+per minute, the headline count takes about @@HEAD_MINUTES@@ minutes,
+against the reported Bellarmine mean time of @@BELL_MIN@@ minutes,
+so the model is consistent with the clock as well as with the count.
+
+The same model sits @@ERR_SWARTH_PCT@@ percent from the Swarthmore
+human mean of @@SWARTH@@ licks \cite{rowe} \cite{tootsie}, which is
+well within the reported Swarthmore standard deviation of
+@@SWARTH_SD@@ licks. Against the Purdue human mean of
+@@PURDUE_HUM@@ licks the model is @@ERR_PURDUE_HUM_PCT@@ percent
+off, and against the two machine counts it is off by
+@@ERR_PURDUE_MACH_PCT@@ percent and @@ERR_MICH_PCT@@ percent
+respectively. Those misses are not hidden, because they carry
+information. A model calibrated on human tongues should miss machine
+counts in the direction of underprediction, and it does, by an
+amount that the stress tests below convert into an implied machine
+removal rate.
+
+\subsection{A Second Model}
+The Florida group ran its own Monte Carlo wear simulation over
+thousands of generated geometries and predicted @@ROWE_SIM@@ licks
+with a standard deviation of @@ROWE_SIM_SD@@ licks at the global
+minimum thickness \cite{rowe}. That simulation is a genuinely
+different calculation from the one presented here, since it evolves
+the whole surface geometry cycle by cycle under a pressure dependent
+wear law, while this paper divides a single thickness by a single
+rate. The simple division at the same global minimum gives
+@@N_GLOBAL@@ licks, and the blended headline of @@N_HEAD@@ licks
+sits @@ERR_ROWE_PCT@@ percent from the Florida simulation mean,
+which is inside that simulation's own standard deviation. Agreement
+between a crude model and a detailed one at the same inputs is
+evidence that the crude model has captured the deciding mechanism,
+and the remaining difference is exactly the breakthrough location
+assumption, since the Florida headline assumes breakthrough at the
+thin spot while this paper assumes breakthrough halfway between the
+thin spot and the equator.
+
+A second variant tests the constant penetration assumption directly.
+The headline model holds the penetration rate constant, which is
+correct if the tongue contact patch stays roughly constant as the
+pop shrinks. The alternative holds the mass removed per lick
+constant while the engaged area shrinks with the square of the
+radius, so that recession accelerates as breakthrough approaches.
+Integrating that variant gives @@N_SHRINK_GLOBAL@@ licks for the
+global minimum case, @@N_SHRINK_EQ@@ licks for the equatorial case,
+and @@N_SHRINK_HEAD@@ licks for the blended headline thickness. The
+shrinking area headline misses the Bellarmine mean by
+@@SHRINK_ERR_PCT@@ percent, which would fail the reality check, and
+that failure is evidence that the constant patch picture is the
+better description. The Florida penetration measurements, which were
+linear over the first hundred cycles for both styles \cite{rowe},
+support the same conclusion from the experimental side.
+
+\section{Results and Baselines}
+The headline result is @@N_HEAD_2SF@@ licks for a typical
+unrestricted human licker, with the unrounded model value at
+@@N_HEAD@@ licks. The bounding cases are @@N_GLOBAL_2SF@@ licks at
+the global minimum thickness and @@N_EQ_2SF@@ licks at the
+equatorial minimum, and the mean wall case of @@N_MEAN_THICK@@ licks
+shows what a licker who never finds a thin spot should expect. A
+lonely number means little, so Table~\ref{tab:baselines} and
+Fig.~\ref{fig:baselines} place the headline next to its neighbours,
+from the advertising claim at the bottom to the rejected mass model
+at the top. The human studies cluster around the headline, the
+machines and the flow dissolution scaling sit well above it, and the
+owl sits alone at the bottom by more than an order of magnitude.
+
+\begin{table}[t]
+\caption{Baselines That Give the Headline Meaning}
+\label{tab:baselines}\centering\footnotesize
+\begin{tabular}{@{}lrl@{}}\toprule
+Answer & Licks & Kind\\\midrule
+@@BASELINE_ROWS@@
+\bottomrule\end{tabular}
+\par\smallskip\raggedright The flow dissolution scaling is evaluated
+at the headline breakthrough thickness. The mass-only model is the
+rejected score described in the text.
+\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{baselines}
+\caption{Published and modelled answers on a logarithmic scale. The
+human studies cluster near the model headline, while machines, flow
+theory, and the rejected mass model sit higher for reasons the stress
+tests quantify.}\label{fig:baselines}\end{figure}
+
+\section{Uncertainty and Variance Shares}
+The uncertainty analysis propagates the input distributions through
+the penetration model in a Monte Carlo simulation of @@MC_N@@ draws,
+with the two shell thickness minima and the penetration rate drawn
+from normal distributions at their measured means and standard
+deviations and the breakthrough weight drawn uniformly between zero
+and one. The resulting distribution of lick counts, shown in
+Fig.~\ref{fig:distribution}, has a mean of @@MC_MEAN@@ licks, a
+standard deviation of @@MC_SD@@ licks, a median of @@MC_MEDIAN@@
+licks, a tenth percentile of @@MC_P10@@ licks, and a ninetieth
+percentile of @@MC_P90@@ licks. The median sits slightly above the
+headline because the breakthrough weight is uniform in the simulation
+while the headline fixes it at one half, and because dividing by a
+noisy penetration rate stretches the upper tail. The width of the
+distribution is the honest answer to anyone who wants a single
+number, since the Swarthmore standard deviation of @@SWARTH_SD@@
+licks shows that real lickers vary by about as much as the model
+says they should.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{distribution}
+\caption{Monte Carlo distribution of lick counts from the measured
+input variability, with the model headline and three published
+counts marked. The shaded band runs from the tenth to the ninetieth
+percentile.}\label{fig:distribution}\end{figure}
+
+Fixing each input in turn at its mean and measuring the reduction in
+output variance shows that the penetration rate accounts for about
+@@SHARE_V@@ percent of the normalised variance, the breakthrough
+weight for about @@SHARE_W@@ percent, the global minimum thickness
+for about @@SHARE_TG@@ percent, and the equatorial minimum thickness
+for about @@SHARE_TE@@ percent. The one at a time sensitivity
+analysis in Table~\ref{tab:sensitivity} and
+Fig.~\ref{fig:sensitivity} tells the same story in lick counts,
+because moving the penetration rate one standard deviation in either
+direction moves the headline from @@N_HEAD@@ licks to
+@@SENS_V_PLUS@@ licks or to @@SENS_V_MINUS@@ licks, while moving
+either thickness minimum by one standard deviation moves the
+headline only into the range from @@SENS_THICK_LO@@ to
+@@SENS_THICK_HI@@ licks, and moving the breakthrough weight over its
+entire possible range moves the answer from @@N_EQ@@ licks to
+@@N_GLOBAL@@ licks. Every one of those stressed values remains in
+the low hundreds, so the headline survives each load bearing
+assumption being pushed across its plausible range. The answer is in
+the low hundreds for humans, and the uncertainty is about where in
+the low hundreds a given person on a given pop will land.
+
+\begin{table}[t]
+\caption{One-at-a-Time Sensitivity of the Headline}
+\label{tab:sensitivity}\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}\toprule
+Stressed assumption & Licks & Change\\\midrule
+@@SENS_ROWS@@
+\bottomrule\end{tabular}
+\par\smallskip\raggedright Each row moves one input and holds the
+rest at the headline values. The film concentration row confirms
+that an illustration-only assumption cannot move the answer.
+\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{sensitivity}
+\caption{One-at-a-time sensitivity of the headline count. The dashed
+line marks the Bellarmine human mean used for the reality
+check.}\label{fig:sensitivity}\end{figure}
+
+\section{Stress Tests}
+The first stress test is the owl. @@OWL@@ licks to breakthrough at
+the headline thickness would require a surface recession of about
+@@OWL_V@@~$\mu$m per lick, which is @@OWL_FACTOR@@ times the
+measured penetration rate, and a one sided mass loss of about
+@@OWL_DM@@~mg per lick, which is more than fifty times the measured
+value. No plausible variation in tongue force, saliva flow, or candy
+formulation closes a factor of fifty, so the answer of three is
+rejected not as a matter of taste but as a matter of arithmetic, and
+the bite was doing the work all along.
+
+The second stress test runs the model backwards on the machines. If
+the Purdue machine broke through at the headline thickness in
+@@PURDUE_MACH@@ licks, its implied recession rate was
+@@PURDUE_V@@~$\mu$m per lick, which is @@PURDUE_SLOWER@@ times
+slower than a human tongue, and the Michigan machine at
+@@MICH_MACH@@ licks implies @@MICH_V@@~$\mu$m per lick, which is
+@@MICH_SLOWER@@ times slower. Those implied rates are entirely
+believable for a mechanical simulator that reproduces the sliding
+motion of a tongue without reproducing its temperature, its
+papillae, its saliva renewal, or its normal force, and the Florida
+authors noted that earlier in vitro simulators underpredicted in vivo
+wear rates by nearly an order of magnitude \cite{rowe}. The machine
+counts therefore do not contradict the model. They measure a
+different removal process, and the model prices the difference.
+
+The third stress test confronts the flow dissolution scaling of
+Huang and coauthors, which estimates about @@HUANG_PER_CM@@ licks to
+dissolve through a centimetre of hard candy \cite{huang}. Applied to
+the headline breakthrough thickness of @@T_EFF@@~mm, that scaling
+predicts @@N_HUANG@@ licks, with an implied recession of
+@@HUANG_V@@~$\mu$m per lick, which is @@HUANG_RATIO@@ times the
+headline count. The gap is the stress assisted component that a
+water tunnel cannot supply. The Florida rate measurements quantify
+exactly that missing component, since continuous licking at
+@@DISS_LICK@@~mg per second is @@STRESS_FACTOR@@ times the mildly
+agitated dissolution rate of @@DISS_AGIT@@~mg per second and
+@@STRESS_FACTOR_Q@@ times the quiescent rate \cite{rowe}, and a
+factor of two in removal rate is a factor of two in lick count. The
+flow model is not wrong about dissolution. It is incomplete about
+tongues.
+
+The fourth stress test is passive dissolution. At the measured still
+mouth dissolution rate of @@DISS_MOUTH@@~mg per second, dissolving
+the entire @@SHELL_MASS@@~g shell of the spherical approximation
+would take about @@DISSOLVE_MIN@@ minutes, so passive holding is not
+a shortcut to the centre, and any participant who reports a very low
+lick count over a very long elapsed time has probably been
+dissolving rather than licking. The fifth stress test is flavour,
+because the Bellarmine reports give a mean of @@BELL_ORANGE@@ licks
+for orange pops and @@BELL_GRAPE@@ licks for grape pops, which is a
+ratio of @@FLAVOUR_RATIO@@ \cite{mentalfloss}. A flavour effect of
+that size cannot come from geometry, since the shell is moulded the
+same way, so it must act through the removal rate, most plausibly
+through acid stimulated saliva flow changing the film renewal rate.
+Expressed as implied penetration rates at the headline thickness,
+orange implies @@FLAVOUR_V_ORANGE@@~$\mu$m per lick and grape
+implies @@FLAVOUR_V_GRAPE@@~$\mu$m per lick, both of which sit
+within one standard deviation of the measured @@V_RATE@@~$\mu$m per
+lick, so the flavour split is consistent with ordinary variation in
+removal rate rather than a separate mechanism.
+
+\section{What Could Be Wrong}
+The weakest input is the breakthrough weight, because it is an
+assumed prior rather than a measurement. The headline sets it to one
+half, and the sensitivity analysis shows the full range of the
+damage, since a breakthrough always at the thin spot gives
+@@N_GLOBAL@@ licks and a breakthrough always at the equator gives
+@@N_EQ@@ licks. The conclusion that the answer lies in the low
+hundreds survives the whole range, but the exact headline does not,
+and a reader who believes that unrestricted lickers always find the
+thin spot should quote @@N_GLOBAL_2SF@@ licks instead of
+@@N_HEAD_2SF@@ licks. The flip threshold can be stated plainly. The
+model would fail its own reality check only if the true breakthrough
+thickness were far outside the interval between the two measured
+minima, and no measurement in the literature puts it there.
+
+The second weakness is the penetration rate, which carries the
+largest variance share at @@SHARE_V@@ percent. The measured value
+of @@V_RATE@@~$\mu$m per lick pools two styles whose reported
+variations were smaller than the pooled standard deviation used
+here, so the uncertainty analysis may overstate the spread for a
+licker of known style while understating it for a population that
+mixes styles, saliva chemistries, and levels of patience. The
+penetration rate is also treated as constant over the whole process,
+while the Florida linearity was demonstrated over the first hundred
+cycles, and the final approach to the centre, where the shell is
+thin and may crack or flex, could behave differently. A late stage
+acceleration would lower every count in this paper together, which
+would move the headline toward the Swarthmore mean and away from
+the Bellarmine mean without changing the ranking of any baseline.
+
+The third weakness is sourcing. The Bellarmine numbers come from
+secondary reports rather than from a primary publication that could
+be inspected here, and the reality check inherits whatever protocol
+details those reports omitted, including how the finish line was
+defined and whether biting was policed. The flow dissolution scaling
+was read at abstract level with the lick figure taken from secondary
+reporting, and the label mass was carried over without reopening the
+retailer listing. Each of those weaknesses is recorded in the claims
+file with its reading level, so that a reader can discount exactly
+the claims that deserve discounting and no others. None of them
+touches the two measured quantities that decide the headline, which
+come from a peer reviewed paper that was opened in full.
+
+\section{Limitations}
+\begin{itemize}
+\item No pops were licked for this paper. Every input is measured by
+someone else or assumed here, and the model is a division of two
+measured quantities with an uncertainty analysis around it.
+\item The finish line is first breakthrough at one point on the
+shell. First taste of chocolate flavour and complete removal of the
+shell are different finish lines, and studies that do not state
+which one they used cannot be compared at better than the factor of
+two level no matter how carefully the licks were counted.
+\item The breakthrough location distribution is assumed uniform in
+the uncertainty analysis. A real distribution, measured by marking
+breakthrough points, would very likely be narrower.
+\item Flavour, saliva chemistry, tongue force, and patience enter
+only through the measured spread of the penetration rate. The
+Bellarmine flavour split suggests those effects are real but second
+order.
+\item The spherical mass check and the saliva film estimate are
+plausibility checks with assumed densities and concentrations. They
+guard against absurdity and decide nothing.
+\end{itemize}
+
+\section{Conclusion}
+The number of licks required to reach the centre of a Tootsie Pop,
+for a typical unrestricted human licker, is @@N_HEAD_2SF@@ licks,
+with a Monte Carlo median of @@MC_MEDIAN@@ licks and a central range
+from @@MC_P10@@ to @@MC_P90@@ licks. The model behind that number
+divides a breakthrough shell thickness of @@T_EFF@@~mm by a measured
+penetration rate of @@V_RATE@@~$\mu$m per lick, derives the tongue
+contact area from the measured mass loss so that mass and depth stay
+consistent, and passes an independent reality check against the
+Bellarmine human mean of @@BELL@@ licks with an error of
+@@REALITY_ERR_PCT@@ percent. The thinnest point of the shell can be
+reached in about @@N_GLOBAL_2SF@@ licks and the equatorial minimum
+in about @@N_EQ_2SF@@ licks, which brackets the human literature,
+while licking machines and flow dissolution theory sit higher
+because they remove material two to three times more slowly than a
+tongue. The owl's answer of three licks is wrong by a factor of
+about @@OWL_FACTOR@@ and survives only as advertising.
+
+The one measurement that would most change this answer is a direct
+record, for each participant in a human counting study, of where on
+the shell breakthrough actually occurred, paired with the thickness
+of that shell at that point. The variance analysis shows that the
+penetration rate dominates the uncertainty for a single licker, but
+the breakthrough location is the quantity that no study has yet
+measured, and it is the quantity that decides whether the correct
+headline thickness is @@T_GLOBAL@@~mm, @@T_EQ@@~mm, or the blended
+@@T_EFF@@~mm assumed here. A study that marked the breakthrough
+point on each pop, sectioned the remaining shell, and reported the
+local thickness alongside the lick count would replace the weakest
+assumption in this model with data, and would very likely narrow the
+answer from a range spanning a factor of two to a number that could
+finally be printed on the wrapper.
+
+\appendices
+\section{Reproducing the Results}
+The build script runs the model, generates the figures, runs the
+verification checks, fills every placeholder in this text from the
+results file, and compiles the PDF, in that order. Sourced inputs
+live in the data folder as comma separated files, model outputs live
+in the results folder, and the claims file lists each sourced claim
+with its link, the supporting value, the date read, and whether the
+source was opened in full, read at abstract level, or taken second
+hand. The verification script recomputes the headline from the
+inputs table by a separate code path, reruns the reality check, and
+tests the limiting cases, and it fails the build if any check fails.
+Random seeds are fixed, so a rerun reproduces the same numbers and
+the same figures.
+
+\begin{thebibliography}{00}
+\bibitem{rowe} K. G. Rowe, K. L. Harris, K. D. Schulze, S. L.
+Marshall, A. A. Pitenis, J. M. Uruena, S. R. Niemi, A. I. Bennett,
+A. C. Dunn, T. E. Angelini, and W. G. Sawyer, ``Lessons from the
+lollipop: Biotribology, tribocorrosion, and irregular surfaces,''
+\emph{Tribology Letters}, vol. 56, pp. 273--280, 2014, doi:
+10.1007/s11249-014-0407-z.
+\bibitem{tootsie} Tootsie Roll Industries, ``Scientific studies.''
+[Online]. Available: \url{https://tootsie.com/scientific-studies/}
+\bibitem{huang} J. M. Huang, M. N. J. Moore, and L. Ristroph,
+``Shape dynamics and scaling laws for a body dissolving in fluid
+flow,'' \emph{Journal of Fluid Mechanics}, vol. 765, 2015.
+\bibitem{bellarmine} Bellarmine University, controlled licking study
+with 130 participants, as reported in secondary summaries of the
+study. The primary report was not available in extractable form when
+this paper was written.
+\bibitem{mentalfloss} ``How many licks does it really take to get to
+the center of a Tootsie Pop?'' \emph{Mental Floss}, 2015, updated
+2022. [Online]. Available:
+\url{https://www.mentalfloss.com/science/scientists-calculate-number-licks-get-center-tootsie-pop}
+\bibitem{zyla} K. A. Zyla, ``The Tootsie project,'' 1996, as cited
+in \cite{rowe}.
+\bibitem{lien} B. Lien, ``Getting to the center of a Tootsie Roll
+Pop,'' \emph{Technology Teacher}, vol. 67, no. 3, pp. 23--26, 2007,
+as cited in \cite{rowe}.
+\bibitem{heid} C. Heid, ``How many licks to the Tootsie Roll center
+of a Tootsie Pop?'' in \emph{Proc. Joint Mathematics Meetings}, San
+Diego, CA, USA, 2013, as cited in \cite{rowe}.
+\bibitem{label} Tootsie Roll Industries, ``Tootsie Pop assorted
+flavour lollipops,'' product label, serving size one pop at 17 g, as
+listed by a retailer. [Online]. Available:
+\url{https://www.kroger.com/p/tootsie-pop-assorted-flavor-lollipops/0007172007769}
+\end{thebibliography}
+\end{document}
