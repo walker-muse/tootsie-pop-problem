@@ -1,0 +1,8 @@
+study,method,participants,mean_licks,sd_licks,mean_minutes,source
+Swarthmore,human,,144,45,,Rowe et al. 2014 citing Zyla 1996 and manufacturer summary
+Bellarmine,human,130,175,,14.1,Secondary reports of the Bellarmine study
+Bellarmine orange,human,,148,,12.3,Secondary reports of the Bellarmine study
+Bellarmine grape,human,,198,,15.5,Secondary reports of the Bellarmine study
+Purdue volunteers,human,20,252,,,Manufacturer scientific studies summary
+Purdue machine,machine,,364,,,Manufacturer scientific studies summary
+Michigan machine,machine,,411,,,Manufacturer scientific studies summary
